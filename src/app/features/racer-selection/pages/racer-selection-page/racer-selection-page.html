@@ -1,0 +1,22 @@
+<ak-menu-selection-page-template
+  [isLoading]="isLoading()"
+  [isError]="isError()"
+  (reload)="reload()"
+>
+  <ak-page-kart-title slot="header" title="Choose your racer"></ak-page-kart-title>
+
+  <div class="flex flex-col md:flex-row gap-8 md:min-h-0">
+    <ak-racer-list
+      [racers]="racers()"
+      [selectedRacer]="selectedRacer()"
+      (selectRacer)="selectedRacer.set($event)"
+      class="md:flex-1 lg:flex-2 h-full"
+    />
+    <ak-racer-preview
+      [racer]="selectedRacer()"
+      (cancelSelection)="selectedRacer.set(undefined)"
+      (confirmRacer)="confirmRacer()"
+      class="flex-1"
+    />
+  </div>
+</ak-menu-selection-page-template>

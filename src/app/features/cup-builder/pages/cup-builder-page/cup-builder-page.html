@@ -1,0 +1,36 @@
+<ak-menu-selection-page-template [isLoading]="isLoading()" [isError]="isError()">
+  <ak-page-kart-title slot="header" title="Build your cup"></ak-page-kart-title>
+
+  <ak-race-filter />
+  <div class="flex justify-between">
+    <section class="max-w-lg grow">
+      <ak-race-list
+        [races]="races()"
+        [pagingControls]="pagingControls()"
+        (nextPage)="nextPage()"
+        (previousPage)="previousPage()"
+      >
+        <ng-template let-race>
+          <ak-race-card
+            [race]="race"
+            (click)="addRace(race)"
+            class="select-none cursor-pointer"
+            [ngClass]="{ '[&>*]:bg-ui-yellow !cursor-not-allowed': isSelectedRace(race) }"
+          ></ak-race-card>
+        </ng-template>
+      </ak-race-list>
+    </section>
+
+    <section class="max-w-lg grow">
+      <ak-race-list [races]="selectedRaces()">
+        <ng-template let-race>
+          <ak-race-card
+            [race]="race"
+            class="select-none cursor-pointer"
+            (click)="removeRace(race)"
+          ></ak-race-card>
+        </ng-template>
+      </ak-race-list>
+    </section>
+  </div>
+</ak-menu-selection-page-template>

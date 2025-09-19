@@ -1,0 +1,10 @@
+<section class="flex flex-wrap gap-8 h-full justify-center">
+  @for (racer of racers(); track racer.id) {
+    <ak-racer-card
+      [racer]="racer"
+      (selectRacer)="onRacerSelected(racer)"
+      [highlight]="selectedRacer()?.id === racer.id"
+      class="w-32 lg:w-64"
+    />
+  }
+</section>

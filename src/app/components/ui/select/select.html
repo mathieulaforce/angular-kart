@@ -1,0 +1,9 @@
+<label class="flex items-center gap-2">
+  <span class="font-semibold text-sm">{{ label() }}:</span>
+  <select class="rounded-2xl border border-ui-white px-3 py-1 text-sm" [(ngModel)]="selectedOption">
+    <option value="">All</option>
+    @for (option of options(); track $index) {
+      <option [value]="option">{{ option }}</option>
+    }
+  </select>
+</label>

@@ -1,0 +1,25 @@
+<section
+  akCard
+  [class]="{ 'h-full border-4 border-transparent': true, 'border-ui-brown ': highlight() }"
+>
+  <div akCardHeader>
+    <img
+      akCardImage
+      [src]="`/racers/${racer().image}`"
+      class="size-16 lg:size-24"
+      [alt]="racer().name"
+    />
+    <h2 akCardTitle class="capitalize text-2xl">{{ racer().name }}</h2>
+  </div>
+  <div akCardFooter>
+    <button
+      akButton
+      variant="blue"
+      class="w-full text-lg disabled:bg-ui-brown"
+      (click)="selectRacer.emit()"
+      [disabled]="highlight()"
+    >
+      SELECT
+    </button>
+  </div>
+</section>

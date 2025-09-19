@@ -1,0 +1,30 @@
+<ak-centered-page-template>
+  <ak-page-title image="angular_old_logo.png" title="Angular kart" />
+
+  <div class="flex flex-col md:flex-row">
+    <section class="self-center">
+      <div class="flex flex-col gap-8">
+        <h2 class="text-7xl font-semibold uppercase">Race to the finish with angular</h2>
+        <p class="text-xl">Learn Angular by racing</p>
+        <a akButton variant="sky" class="text-xl" routerLink="./kart-selection">Start Game</a>
+      </div>
+    </section>
+
+    <section class="flex md:flex-1 sm:justify-center md:justify-end lg:flex-4/5">
+      <img
+        src="karts/angular.png"
+        alt="Angular Racing Kart"
+        class="lg:w-full max-w-lg object-contain"
+      />
+    </section>
+  </div>
+
+  <section
+    class="hidden md:flex gap-8 w-full [&>*]:flex-1 [&>*]:text-xl text-center [&>*]:cursor-default"
+  >
+    <div akButton variant="cloud">Learn</div>
+    <div akButton variant="cloud">Practice</div>
+    <div akButton variant="cloud">Compete</div>
+    <div akButton variant="cloud">Win</div>
+  </section>
+</ak-centered-page-template>

@@ -1,0 +1,14 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="grid grid-cols-[1fr_2fr] gap-4">
+  <label>Speed</label>
+  <ak-rating [rating]="stats().speed"></ak-rating>
+
+  <label>Acceleration</label>
+  <ak-rating [rating]="stats().acceleration"></ak-rating>
+
+  <label>Handling</label>
+  <ak-rating [rating]="stats().handling"></ak-rating>
+
+  <label>Weight</label>
+  <ak-rating [rating]="stats().weight"></ak-rating>
+</div>

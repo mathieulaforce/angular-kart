@@ -1,0 +1,28 @@
+@if (!races().length) {
+  <div class="text-center text-2xl">No races</div>
+} @else {
+  <div class="flex flex-col gap-5">
+    @if (hasPrevious()) {
+      <div class="text-center text-xs">
+        <button akButton variant="sky" (click)="previousPage.emit()">previous</button>
+      </div>
+    }
+    @for (race of races(); track race.id; let idx = $index) {
+      <ng-container
+        *ngTemplateOutlet="itemTemplate(); context: { $implicit: race, idx: idx }"
+      ></ng-container>
+    }
+    @if (hasNext()) {
+      <div class="text-center text-xs">
+        <button
+          akButton
+          variant="sky"
+          (click)="nextPage.emit()"
+          [disabled]="!pagingControls()?.nextPage"
+        >
+          next
+        </button>
+      </div>
+    }
+  </div>
+}

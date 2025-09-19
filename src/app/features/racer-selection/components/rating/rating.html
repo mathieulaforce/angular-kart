@@ -1,0 +1,15 @@
+<div class="size-full pr-8 py-2">
+  <div class="size-full bg-ui-sky/20 rounded-3xl relative">
+    <ul class="size-full absolute left-0">
+      <li class="w-1 h-full bg-ui-sky absolute left-[20%]"></li>
+      <li class="w-1 h-full bg-ui-sky absolute left-[40%]"></li>
+      <li class="w-1 h-full bg-ui-sky absolute left-[60%]"></li>
+      <li class="w-1 h-full bg-ui-sky absolute left-[80%]"></li>
+    </ul>
+    <div
+      class="bg-ui-yellow py-2 rounded-l-3xl size-full transition-all duration-500 ease-out"
+      [class.rounded-r-3xl]="ratingPercentage() === 100"
+      [style.width.%]="ratingPercentage()"
+    ></div>
+  </div>
+</div>
